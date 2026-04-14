@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>📘 Мій Професійний Щоденник</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- Заголовок та кнопка сповіщень в одному рядку -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1>📘 Щоденник</h1>
+        <button id="notifyBtn" class="nav-btn" title="Увімкнути сповіщення" style="font-size: 20px; width: 45px; height: 45px; border-radius: 50%; padding: 0;">🔔</button>
+    </div>
+
+    <!-- Перемикачі вкладок -->
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab(event, 'schedule-tab')">📅 Розклад</button>
+        <button class="tab-btn" onclick="openTab(event, 'tasks-tab')">📝 Замітки</button>
+    </div>
+
+    <!-- Вкладка: РОЗКЛАД -->
+    <div id="schedule-tab" class="tab-content active">
+        <div class="week-nav">
+            <button class="nav-btn" onclick="changeWeek(-7)">❮</button>
+            <h2 id="weekRange">Завантаження...</h2>
+            <button class="nav-btn" onclick="changeWeek(7)">❯</button>
+        </div>
+        
+        <div class="diary-grid" id="diaryGrid">
+            <!-- Сюди JS вставить колонки автоматично -->
+        </div>
+    </div>
+
+    <!-- Вкладка: ЗАМІТКИ -->
+    <div id="tasks-tab" class="tab-content">
+        <div class="input-group">
+            <input id="taskInput" placeholder="Важлива справа...">
+            <button id="addBtn">Додати</button>
+        </div>
+        <ul id="taskList"></ul>
+    </div>
+</div>
+
+<!-- Власне модальне вікно -->
+<div id="customModal" class="modal-overlay">
+    <div class="modal-box">
+        <p id="modalText">Бажаєте додати ДЗ або нагадування?</p>
+        <div class="modal-buttons">
+            <button id="modalYes" class="btn-yes">Так</button>
+            <button id="modalNo" class="btn-no">Ні</button>
+        </div>
+    </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
